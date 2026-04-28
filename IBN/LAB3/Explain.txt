@@ -1,0 +1,21 @@
+- Ban đầu, ODL chỉ cài feature L2Switch.
+- Trong trạng thái hiện tại, L2Switch hoạt động chủ yếu theo cơ chế flooding.
+- ODL cài các flow dạng:
+    match: in_port
+    action: output ra các port còn lại
+- Gói tin từ h1 đi vào s1.
+- Do không có thông tin đích cụ thể (MAC/IP mapping đầy đủ),
+  switch sẽ FLOOD gói tin ra nhiều port.
+
+- Gói tin phải đi qua nhiều switch không cần thiết
+  trước khi tới được h2.
+
+- Ngoài ra:
+  + Có thể sinh duplicate packet
+  + Có thể đi qua các path không tối ưu
+
+Khi cài đặt Dijkstra:
+- Sau khi đã có được đường đi tối ưu bằng Dijkstra.
+- Controller sau đó sẽ cài đặt flow lên toàn bộ các switch dựa trên đường đi tối ưu đã được tính toán.
+- Khi đó, các switch sẽ không FLOOD toàn bộ gói tin nhận được mà sẽ dựa vào các flow đã được định nghĩa sẵn để forwarding gói tin.
+-> Latency sẽ giảm mạnh.
